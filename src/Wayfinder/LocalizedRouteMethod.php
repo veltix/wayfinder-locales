@@ -18,11 +18,12 @@ final class LocalizedRouteMethod extends RouteMethod
         bool $named = false,
         array $relatedRoutes = [],
         bool $tmpMethod = false,
+        ?string $tmpMethodKey = null,
         private readonly ?LocaleRouteMetadata $metadata = null,
         private readonly ?string $defaultLocale = null,
         private readonly bool $strictUrls = false,
     ) {
-        parent::__construct($route, $withForm, $withInertiaComponent, $named, $relatedRoutes, $tmpMethod);
+        parent::__construct($route, $withForm, $withInertiaComponent, $named, $relatedRoutes, $tmpMethod, $tmpMethodKey);
 
         if ($this->metadata !== null && ! $this->routeHasLocaleParameter()) {
             $this->hasParameters = true;
